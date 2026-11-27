@@ -4,157 +4,286 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10131c">
+  <meta name="description" content="填写斯普拉遁对局信息，随机生成一条娱乐向战败借口。">
   <title>斯普拉遁借口生成器</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --ink: #10131c;
-      --panel: #191d29;
-      --muted: #a4a9b8;
-      --lime: #d7ff3f;
-      --pink: #ff63aa;
-      --line: rgba(255,255,255,.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #fff;
-      background: radial-gradient(ellipse at 85% 4%, rgba(255,99,170,.15), transparent 30%),
-                  radial-gradient(ellipse at 8% 85%, rgba(215,255,63,.12), transparent 34%), var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 28px 16px;
-    }
-    .shell { width: min(100%, 760px); }
-    header { text-align: center; margin-bottom: 28px; }
-    .eyebrow { color: var(--lime); font-size: .76rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { margin: 10px 0 8px; font-size: clamp(2rem, 7vw, 3.65rem); line-height: 1.05; letter-spacing: -.055em; }
-    h1 span { color: var(--lime); }
-    header p { margin: 0; color: var(--muted); }
-    .card { padding: clamp(20px, 5vw, 34px); border: 1px solid var(--line); border-radius: 24px; background: rgba(25,29,41,.92); box-shadow: 0 24px 80px rgba(0,0,0,.28); }
-    .section-title { margin: 0 0 18px; font-size: 1rem; }
-    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    label { display: grid; gap: 8px; color: #e5e7ee; font-size: .88rem; font-weight: 700; }
-    label small { color: var(--muted); font-weight: 400; }
-    input, select { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #10131c; color: white; font: inherit; }
-    input:focus, select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(215,255,63,.13); }
-    input::placeholder { color: #777d8c; }
-    .actions { display: flex; gap: 12px; margin-top: 22px; }
-    button { min-height: 50px; border: 0; border-radius: 13px; padding: 0 20px; font: inherit; font-weight: 900; cursor: pointer; transition: transform .15s, filter .15s; }
-    button:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    button:active { transform: translateY(0); }
-    .primary { flex: 1; background: var(--lime); color: #151812; }
-    .secondary { background: #2a2f3d; color: white; }
-    .result { margin-top: 22px; padding: 22px; border: 1px solid rgba(215,255,63,.35); border-radius: 18px; background: linear-gradient(135deg, rgba(215,255,63,.09), rgba(255,99,170,.07)); }
-    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--lime); font-size: .75rem; font-weight: 900; letter-spacing: .14em; }
-    .badge { padding: 6px 9px; border-radius: 99px; background: rgba(215,255,63,.12); letter-spacing: 0; }
-    #excuse { margin: 16px 0 0; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.65; font-weight: 750; }
-    .hint { margin: 16px 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
-    .pop { animation: pop .28s ease-out; }
-    @keyframes pop { from { opacity: .4; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (max-width: 560px) { .fields { grid-template-columns: 1fr; gap: 13px; } .actions { flex-direction: column; } .secondary { min-height: 46px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    :root { color-scheme: dark; --ink:#10131c; --panel:#191d29; --muted:#a4a9b8; --lime:#d7ff3f; --pink:#ff63aa; --line:rgba(255,255,255,.12); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:#fff; background:radial-gradient(ellipse at 85% 4%,rgba(255,99,170,.15),transparent 30%),radial-gradient(ellipse at 8% 85%,rgba(215,255,63,.12),transparent 34%),var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif; display:grid; place-items:center; padding:28px 16px; }
+    .shell { width:min(100%,760px); }
+    header { text-align:center; margin-bottom:28px; }
+    .eyebrow { color:var(--lime); font-size:.76rem; font-weight:900; letter-spacing:.2em; text-transform:uppercase; opacity:0; animation:fade-in .9s ease-out .15s forwards; }
+    h1 { margin:10px 0 8px; font-size:clamp(2rem,7vw,3.65rem); line-height:1.12; letter-spacing:-.055em; opacity:0; animation:fade-in 1.15s ease-out .35s forwards; }
+    h1 span { color:var(--lime); }
+    header p { margin:0; color:var(--muted); opacity:0; animation:fade-in .9s ease-out .8s forwards; }
+    .card { padding:clamp(20px,5vw,34px); border:1px solid var(--line); border-radius:24px; background:rgba(25,29,41,.92); box-shadow:0 24px 80px rgba(0,0,0,.28); opacity:0; animation:fade-in .8s ease-out 1s forwards; }
+    .section-title { margin:0 0 18px; font-size:1rem; }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .field { display:grid; align-content:start; gap:8px; color:#e5e7ee; font-size:.88rem; font-weight:700; }
+    .field small { color:var(--muted); font-weight:400; line-height:1.45; }
+    input, select { width:100%; min-height:48px; padding:0 13px; border:1px solid var(--line); border-radius:12px; outline:none; background:#10131c; color:white; font:inherit; }
+    input:focus,select:focus { border-color:var(--lime); box-shadow:0 0 0 3px rgba(215,255,63,.13); }
+    input::placeholder { color:#777d8c; }
+    .required { color:var(--pink); }
+    .wide { grid-column:1/-1; }
+    .multi-row { display:flex; gap:8px; }
+    .multi-row input { min-width:0; }
+    .add-button { min-height:48px; padding:0 15px; border-radius:12px; background:#2a2f3d; color:#fff; white-space:nowrap; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .chip { display:inline-flex; align-items:center; gap:7px; padding:6px 9px; border:1px solid var(--line); border-radius:999px; background:#252a38; color:#f2f3f6; font-size:.8rem; }
+    .chip button { min-height:0; padding:0; color:var(--pink); background:transparent; font-size:1rem; line-height:1; }
+    .actions { display:flex; gap:12px; margin-top:22px; }
+    button { min-height:50px; border:0; border-radius:13px; padding:0 20px; font:inherit; font-weight:900; cursor:pointer; transition:transform .15s,filter .15s; }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    button:active { transform:translateY(0); }
+    .primary { flex:1; background:var(--lime); color:#151812; }
+    .secondary { background:#2a2f3d; color:white; }
+    .error { min-height:1.3em; margin:9px 0 0; color:#ff9abd; font-size:.82rem; }
+    .result { margin-top:12px; padding:22px; border:1px solid rgba(215,255,63,.35); border-radius:18px; background:linear-gradient(135deg,rgba(215,255,63,.09),rgba(255,99,170,.07)); }
+    .result-top { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--lime); font-size:.75rem; font-weight:900; letter-spacing:.14em; }
+    .badge { padding:6px 9px; border-radius:99px; background:rgba(215,255,63,.12); letter-spacing:0; }
+    #excuse { margin:16px 0 0; font-size:clamp(1.15rem,3vw,1.55rem); line-height:1.65; font-weight:750; }
+    .hint { margin:16px 0 0; color:var(--muted); font-size:.8rem; line-height:1.6; text-align:center; }
+    .pop { animation:pop .28s ease-out; }
+    @keyframes fade-in { to { opacity:1; } }
+    @keyframes pop { from { opacity:.4; transform:translateY(7px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @media(max-width:560px) { .fields { grid-template-columns:1fr; gap:13px; } .wide { grid-column:auto; } .actions { flex-direction:column; } .secondary { min-height:46px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
   </style>
 </head>
 <body>
   <main class="shell">
     <header>
-      <div class="eyebrow">输了？这次真的有理由</div>
-      <h1>斯普拉遁<span>借口</span>生成器</h1>
-      <p>填一点对局情报，给这场失利一个（看似）合理的解释。</p>
+      <div class="eyebrow">战败理由生成系统 · 仅供娱乐</div>
+      <h1>输了？这次真的有借口<span>！</span></h1>
+      <p>输入对局情报，让本生成器替你复盘（或者找个理由）。</p>
     </header>
-
     <section class="card" aria-labelledby="form-title">
-      <h2 class="section-title" id="form-title">🎮 对局情报 <span style="color:var(--muted);font-size:.82rem;font-weight:400">（全部选填）</span></h2>
+      <h2 class="section-title" id="form-title">🎮 对局情报</h2>
       <form id="excuse-form">
         <div class="fields">
-          <label>游戏模式
-            <select id="mode"><option value="">随便什么模式</option><option>占地对战</option><option>蛤蜊对战</option><option>鱼虎对战</option><option>真格区域</option><option>真格塔楼</option><option>真格蛤蜊</option><option>真格鱼虎</option><option>打工</option></select>
+          <label class="field wide" for="mode">游戏模式 <span class="required">*必选</span>
+            <select id="mode" required>
+              <option value="" disabled selected>请选择本场模式</option>
+              <option>占地对战</option><option>真格区域</option><option>真格塔楼</option><option>真格鱼虎</option><option>真格蛤蜊</option><option>打工模式</option>
+            </select>
           </label>
-          <label>使用武器 <small>比如：斯普拉射击枪</small>
-            <input id="weapon" type="text" maxlength="32" placeholder="留空也可以">
+          <label class="field" for="my-weapon">我的武器
+            <input id="my-weapon" maxlength="40" placeholder="输入武器名称（选填）">
+            <small>武器库待补充；后续可接入正式武器选项。</small>
           </label>
-          <label>地图 <small>比如：海女美术大学</small>
-            <input id="map" type="text" maxlength="32" placeholder="今天在哪张图？">
+          <label class="field" for="map">地图
+            <input id="map" maxlength="40" placeholder="输入地图名称（选填）">
+            <small>地图库待补充；目前可先手动输入。</small>
           </label>
-          <label>队友 / 对手称呼 <small>可不填</small>
-            <input id="player" type="text" maxlength="24" placeholder="比如：队友小A">
-          </label>
+          <div class="field" aria-labelledby="teammate-label">
+            <span id="teammate-label">队友武器 <small>可选，最多三个</small></span>
+            <div class="multi-row"><input id="teammate-input" maxlength="40" placeholder="输入后按添加"><button class="add-button" type="button" data-add="teammate">添加</button></div>
+            <div class="chips" id="teammate-chips" aria-live="polite"></div>
+          </div>
+          <div class="field" aria-labelledby="opponent-label">
+            <span id="opponent-label">对面武器 <small>可选，最多四个</small></span>
+            <div class="multi-row"><input id="opponent-input" maxlength="40" placeholder="输入后按添加"><button class="add-button" type="button" data-add="opponent">添加</button></div>
+            <div class="chips" id="opponent-chips" aria-live="polite"></div>
+          </div>
         </div>
+        <p class="error" id="form-error" role="alert"></p>
         <div class="actions">
-          <button class="primary" type="submit">🦑 生成一条借口</button>
-          <button class="secondary" id="copy" type="button" aria-label="复制借口">复制结果</button>
+          <button class="primary" type="submit">🦑 借口来了</button>
+          <button class="secondary" id="copy" type="button">复制借口</button>
         </div>
       </form>
-
       <section class="result" aria-live="polite" aria-atomic="true">
         <div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div>
-        <p id="excuse">点击「生成一条借口」，看看这次该怪什么。</p>
+        <p id="excuse">先选好游戏模式，再按「借口来了」生成一条。</p>
       </section>
-      <p class="hint">借口仅供娱乐，真正的强者……下把再赢回来！</p>
+      <p class="hint">目前内置 100 条娱乐向借口。武器、地图的正式资料及克制关系等你补充后，再接入针对性判断。<br>“开挂”类内容纯属夸张玩笑，不代表对任何玩家的真实指控。</p>
     </section>
   </main>
   <script>
-    const excuses = [
-      { tag: '网络玄学', text: (c) => `刚才${c.mode}那局，我的延迟突然开始玩捉迷藏了${c.map ? `，尤其是在${c.map}` : ''}。不是我没打中，是墨水比我晚到了半秒。` },
-      { tag: '武器不背锅', text: (c) => `这把${c.weapon ? `用${c.weapon}` : '拿着这把武器'}手感还在加载中。再给它一局，它一定能理解我的操作。` },
-      { tag: '地图有想法', text: (c) => `${c.map ? `${c.map}这张图` : '这张图'}今天的地形明显不太对劲，连墨水都往奇怪的方向流。` },
-      { tag: '战术安排', text: (c) => `我刚才是在测试一种全新的战术：先让对面放松警惕。至于什么时候反击……还在计划中。` },
-      { tag: '视线被挡', text: (c) => `刚刚不是没看到对面，是屏幕里的墨水太有存在感了。战场信息量过大，眼睛需要缓冲一下。` },
-      { tag: '队友协作', text: (c) => `${c.player ? `${c.player}刚好` : '队友们刚好'}和我选择了完全不同的作战路线。我们不是走散了，是在进行多线包抄！` },
-      { tag: '手柄状态', text: (c) => `手柄刚才好像偷偷把灵敏度调成了「自由发挥」模式，我的准星有自己的想法。` },
-      { tag: '状态调整', text: (c) => `前半场我是在适应节奏，后半场我是在研究对面的打法。结算画面来得太快，没来得及进入认真模式。` },
-      { tag: '墨水不足', text: (c) => `关键时刻墨水刚好见底！我本来已经想好一整套漂亮操作，可惜墨水槽没能跟上我的梦想。` },
-      { tag: '神秘干扰', text: (c) => `刚才房间里的气场不太对，感觉连章鱼都在和我作对。下局换个房间，运气肯定会回来。` },
-      { tag: '打工专属', text: (c) => `刚才我是在观察鲑鱼的行动规律。观察得太投入，稍微忘了把蛋运回去而已。` },
-      { tag: '最后一秒', text: (c) => `最后那一下差一点就赢了！这个「差一点」已经非常接近胜利了，下次只要再接近一点点就好。` }
+    // 十类各十条，共 100 条。武器、地图克制关系等数据待用户提供后再加入规则判断。
+    const excuseGroups = [
+      { tag:'自己的武器太弱', lines:[
+        '我这把{mine}（如果不填就说这把武器）的主武器火力今天像是在放烟花，声势很足，伤害全靠想象。',
+        '副武器刚好差一点覆盖到关键位置；这一点点距离，决定了我和胜利的距离。',
+        '大招的时机完美得无可挑剔——只不过完美地错过了对手。',
+        '我的武器配置主副武器各忙各的，只有我在努力把它们安排进同一套战术。',
+        '这把武器今天的射程似乎比说明书短了一截，对面却刚好站在那一截之外。',
+        '主武器弹道太有个性了，每一发都坚持走自己的路线。',
+        '副武器投出去的瞬间我就知道它有自己的计划，而且计划里没有命中。',
+        '大招充能好了，但我的判断还没充能好，装备和使用者都需要升级。',
+        '这套武器的上限一定很高，只是我今天负责展示它的地板。',
+        '不是我不想压制，是这套主武器、副武器和大招临时决定轮流休息。'
+      ]},
+      { tag:'队友武器太弱', lines:[
+        '队友的武器组合今天偏向艺术创作，打出来的每一团墨都很有表现力。',
+        '队伍火力配置像是少了一块拼图；拼图可能在下一局才会送到。',
+        '队友的射程刚好够看见对手，差一点够到对手。',
+        '大家的副武器都很有想法，可惜想法没有统一过。',
+        '队友大招一个接一个登场，压迫感很足，实际效果相当抽象。',
+        '这套队伍配置太讲究团队配合了，讲究到必须四个人同时心有灵犀。',
+        '队友武器的分工明确：有人负责开火，有人负责让对面知道我们开火了。',
+        '队伍缺少能处理关键局面的武器，我只好临时申请一个人打四份工。',
+        '队友的武器不是不强，只是还没和这张图建立信任关系。',
+        '这阵容的火力需要慢慢热起来，而比赛显然没打算等我们。'
+      ]},
+      { tag:'对面武器太强', lines:[
+        '对面的武器配置一看就很懂怎么赢，和我们的配置形成了鲜明的教学对比。',
+        '对面的射程覆盖了半张图，我的活动范围只剩下复活点附近的安全感。',
+        '对面主武器火力全开，我这边只能用眼神表示尊重。',
+        '对面副武器封路封得太完整，我走到哪儿都像在参加障碍赛。',
+        '对手的大招配合得像排练过，我们的大招像临时被点名上台。',
+        '对面阵容强度超出预期，我的预期大概是他们会稍微客气一点。',
+        '对面的武器互相补位补得太好，感觉它们比我们更熟。',
+        '我刚想找机会推进，对面就用武器配置告诉我：机会今天休息。',
+        '对面每把武器都能找到发挥空间，我们每把武器都在寻找空间。',
+        '这不是普通对局，是对面武器展览会，我刚好买了前排座位。'
+      ]},
+      { tag:'武器被克制', lines:[
+        '我的{mine}（若未填写则是我的武器）刚好遇上了最不想见到的对位，匹配系统真会挑时候。',
+        '我刚进入射程，对面就已经在射程外等我了。',
+        '每次准备发挥武器优势，对面总能拿出一个刚好不让我发挥的办法。',
+        '这把武器怕的不是对面，是对面刚好带了我最不想处理的配置。',
+        '我和对手的武器相性大概是：我认真操作，对面轻松克制。',
+        '对面的射程、机动性和压制方式都刚好卡住我的节奏，这巧合也太精准了。',
+        '我的武器优点今天没机会展示，缺点倒是被对面研究得很透彻。',
+        '每次我想切换打法，对手就像提前看过我的战术笔记一样。',
+        '这场对局的武器相性像剪刀石头布，而我从选好武器起就出了布。',
+        '不是武器弱，是对位太难；不是对位难，是我刚好抽到了最难的那种。'
+      ]},
+      { tag:'站位编队不合理', lines:[
+        '我们前排、中排、后排的站位像是各自开了一个房间，团队频道暂时没连上。',
+        '前排冲得太快，后排跟得太慢，中排负责见证这段距离。',
+        '全队的站位重心刚好偏向同一边，另一边就慷慨地送给对手了。',
+        '我们缺少能稳住前线的人，大家只好轮流冲上去体验一下。',
+        '后排火力很稳定，稳定地没能支援到正在求救的前排。',
+        '前排、中排、后排排得很整齐，可惜排成了三条互相看不见的线。',
+        '队伍阵型变化太灵活了，灵活到我也不知道下一秒谁在什么位置。',
+        '关键时刻没人补位；大家可能都以为补位这件事已经有人负责了。',
+        '阵型拉得太开，对面只需要分别应付我们，不必一次应付我们。',
+        '我们的站位充满想象力，唯一缺少的是和胜利有关的那部分想象。'
+      ]},
+      { tag:'地图不好', lines:[
+        '{map}（若未填则是这张地图）今天的路线设计很有创意，创意到我找不到去目标点的路。',
+        '这张图的高低差很有存在感，我的落点选择也很有存在感——主要是失误的存在感。',
+        '地图掩体的位置刚好挡住我的视线，却给了对面绝佳的发挥空间。',
+        '这张图的通道太窄了，窄到对面一站好，我的计划就只剩绕路。',
+        '地图上看起来哪儿都能走，实际走起来哪儿都像对面控制的区域。',
+        '我和这张地图的相性不太好，它一直把我带到不该去的地方。',
+        '地图的地形变化太丰富，我忙着欣赏，忘了比赛还在继续。',
+        '目标点周围的空间设计得太精彩，对手刚好比我更会利用它。',
+        '这张图的每条路线都像正确答案，直到我走上去才发现不是。',
+        '不是我不懂地图，是地图今天不愿意让我懂它。'
+      ]},
+      { tag:'网络不好', lines:[
+        '我的网络刚才像是去场外散步了，等它回来时比赛已经推进到下一段。',
+        '画面里看到的对手和实际位置之间，大概隔着一个时空。',
+        '我明明已经躲进掩体，网络却坚持认为我还在外面交流感情。',
+        '操作反馈慢了半拍，我的战术也就跟着晚了半拍。',
+        '刚才那次没打中，可能是我的墨水和网络没能同时抵达目的地。',
+        '延迟让对手看起来像会瞬移，我选择相信科学而不是我的准星。',
+        '关键时刻网络抖了一下，我的心态也跟着同步抖了一下。',
+        '我按下按键的时候很有信心，等游戏收到指令时信心已经过期了。',
+        '这场比赛像隔着一层看不见的墨水在操作，偏偏那层墨水不是我的。',
+        '网络状态非常有戏剧性：平时好好的，一到关键时刻就想当主角。'
+      ]},
+      { tag:'队友像演员', lines:[
+        '队友的行动路线太出人意料了，连对手都没想到我们会这样配合。',
+        '我发起进攻时回头一看，队友们正在进行一场别处的精彩对局。',
+        '队友每次刚好在我需要支援时离开，时间管理能力令人佩服。',
+        '我们的配合像接力赛，只是接力棒一直没人接。',
+        '队友的走位非常自由，完全不受战场局势和队伍计划的限制。',
+        '我倒下时队友就在附近；我复活后，他们也刚好不在附近。',
+        '队友可能在执行一个我不知道的秘密任务，而且保密工作做得很好。',
+        '我和队友的默契很特别：我往左，他们就很有默契地往右。',
+        '有人在前面打，有人在后面看，还有人可能在思考人生。',
+        '这把的队友配合太超现实了，我差点以为自己排进了喜剧模式。'
+      ]},
+      { tag:'运气与意外', lines:[
+        '关键时刻所有随机事件都选了同一边，而那一边刚好不是我。',
+        '我今天的运气大概在别的大厅里，暂时没法赶来支援。',
+        '每次刚想好一个计划，场上就会出现一个计划之外的计划。',
+        '这场对局的节奏太突然，我的反应还在等前一个回合的加载画面。',
+        '我不是判断失误，只是做出了一个后来被证明不太合适的判断。',
+        '差一点就能完成漂亮操作了，今天的比赛里这个「差一点」出现了很多次。',
+        '我刚准备认真起来，比赛就已经进入了结算前奏。',
+        '这场赢面本来很大，只是它后来移动到了对面那边。',
+        '出现了太多意料之外的情况，最意料之外的是它们都发生在我这边。',
+        '我的状态不是不好，只是在用一种很难被观众理解的方式发挥。'
+      ]},
+      { tag:'神秘可疑现象', lines:[
+        '对面的准星今天精准得像提前做过功课——当然，也可能只是人家真的很会玩。',
+        '对手总能出现在最意想不到的位置，地图理解能力让人肃然起敬。',
+        '刚才那次交手实在太快了，我还没看清发生什么，复活画面已经出现。',
+        '对面的操作看起来神秘莫测，我决定先把它归类为「高手的魔法」。',
+        '刚刚那一波巧合多得像写好的一样，不过认真说也可能只是对方判断很准。',
+        '对面的走位像是提前知道我会去哪儿，或许只是我走得太有规律了。',
+        '我看到了一些难以解释的瞬间，但更可能是我没注意到关键细节。',
+        '对手强得有点像开了挂——此处仅为玩笑，实际原因可能是对面技术更好。',
+        '这局疑点很多，比如我为什么总在同一个位置被击倒，可能该先检查自己的路线。',
+        '神秘现象报告已提交给我的想象力部门；没有证据，不对任何玩家作真实指控。'
+      ]}
     ];
-    const form = document.querySelector('#excuse-form');
-    const output = document.querySelector('#excuse');
-    const tag = document.querySelector('#tag');
-    let lastIndex = -1;
+    const excuseForm=document.querySelector('#excuse-form');
+    const excuseOutput=document.querySelector('#excuse');
+    const tagOutput=document.querySelector('#tag');
+    const errorOutput=document.querySelector('#form-error');
+    const selections={teammate:[],opponent:[]};
+    let lastExcuse=null;
+
+    function addWeapon(side) {
+      const input=document.querySelector(`#${side}-input`);
+      const value=input.value.trim();
+      const limit=side==='teammate'?3:4;
+      if(!value) return;
+      if(selections[side].length>=limit) { errorOutput.textContent=`${side==='teammate'?'队友':'对面'}武器最多添加${limit}个。`; return; }
+      if(selections[side].some(item=>item.toLowerCase()===value.toLowerCase())) { errorOutput.textContent='这把武器已经添加过了。'; return; }
+      selections[side].push(value);
+      input.value=''; errorOutput.textContent=''; renderChips(side);
+    }
+    function renderChips(side) {
+      const container=document.querySelector(`#${side}-chips`);
+      container.replaceChildren();
+      selections[side].forEach((weapon,index)=>{
+        const chip=document.createElement('span'); chip.className='chip';
+        const text=document.createElement('span'); text.textContent=weapon;
+        const remove=document.createElement('button'); remove.type='button'; remove.textContent='×'; remove.setAttribute('aria-label',`移除${weapon}`);
+        remove.addEventListener('click',()=>{selections[side].splice(index,1);renderChips(side);});
+        chip.append(text,remove); container.append(chip);
+      });
+    }
+    document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>addWeapon(button.dataset.add)));
+    ['teammate','opponent'].forEach(side=>document.querySelector(`#${side}-input`).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addWeapon(side);}}));
 
     function generate() {
-      const context = {
-        mode: document.querySelector('#mode').value,
-        weapon: document.querySelector('#weapon').value.trim(),
-        map: document.querySelector('#map').value.trim(),
-        player: document.querySelector('#player').value.trim()
-      };
-      let index;
-      do { index = Math.floor(Math.random() * excuses.length); } while (excuses.length > 1 && index === lastIndex);
-      lastIndex = index;
-      const item = excuses[index];
-      output.textContent = item.text(context);
-      tag.textContent = item.tag;
-      output.classList.remove('pop');
-      void output.offsetWidth;
-      output.classList.add('pop');
+      errorOutput.textContent='';
+      const mode=document.querySelector('#mode').value;
+      if(!mode) { errorOutput.textContent='请先选择游戏模式。'; document.querySelector('#mode').focus(); return; }
+      const context={mode,mine:document.querySelector('#my-weapon').value.trim(),map:document.querySelector('#map').value.trim(),teammates:selections.teammate.join('、'),opponents:selections.opponent.join('、')};
+      let groupIndex,lineIndex,candidate;
+      do {
+        groupIndex=Math.floor(Math.random()*excuseGroups.length);
+        lineIndex=Math.floor(Math.random()*excuseGroups[groupIndex].lines.length);
+        candidate=`${groupIndex}-${lineIndex}`;
+      } while(candidate===lastExcuse);
+      lastExcuse=candidate;
+      const group=excuseGroups[groupIndex];
+      let text=group.lines[lineIndex];
+      const values={mine:context.mine||'我的武器',map:context.map||'这张地图'};
+      text=text.replaceAll('{mine}',values.mine).replaceAll('{map}',values.map);
+      if(context.teammates) text+=`（队友武器：${context.teammates}。）`;
+      if(context.opponents) text+=`（对面武器：${context.opponents}。）`;
+      if(group.tag==='自己的武器太弱'||group.tag==='武器被克制') text=`${context.mode}：${text}`;
+      excuseOutput.textContent=text; tagOutput.textContent=group.tag;
+      excuseOutput.classList.remove('pop'); void excuseOutput.offsetWidth; excuseOutput.classList.add('pop');
     }
-
-    form.addEventListener('submit', (event) => { event.preventDefault(); generate(); });
-    document.querySelector('#copy').addEventListener('click', async () => {
-      const text = output.textContent;
-      if (text.startsWith('点击「生成')) {
-        tag.textContent = '先生成一条';
-        return;
-      }
-      const button = document.querySelector('#copy');
-      try {
-        await navigator.clipboard.writeText(text);
-        button.textContent = '已复制 ✓';
-        setTimeout(() => { button.textContent = '复制结果'; }, 1400);
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(output);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        button.textContent = '选中结果，请复制';
-        setTimeout(() => { button.textContent = '复制结果'; selection.removeAllRanges(); }, 1800);
-      }
+    excuseForm.addEventListener('submit',event=>{event.preventDefault();generate();});
+    document.querySelector('#copy').addEventListener('click',async()=>{
+      const text=excuseOutput.textContent;
+      if(text.startsWith('先选好游戏模式')) { errorOutput.textContent='请先选模式并生成一条借口。'; return; }
+      const button=document.querySelector('#copy');
+      try { await navigator.clipboard.writeText(text); button.textContent='已复制 ✓'; setTimeout(()=>button.textContent='复制借口',1400); }
+      catch { errorOutput.textContent='当前浏览器无法直接复制，请手动选中借口文本。'; }
     });
   </script>
 </body>
