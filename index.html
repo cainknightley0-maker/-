@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <title>斯普拉遁借口生成器</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10131c;
+      --panel: #191d29;
+      --muted: #a4a9b8;
+      --lime: #d7ff3f;
+      --pink: #ff63aa;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      background: radial-gradient(ellipse at 85% 4%, rgba(255,99,170,.15), transparent 30%),
+                  radial-gradient(ellipse at 8% 85%, rgba(215,255,63,.12), transparent 34%), var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .shell { width: min(100%, 760px); }
+    header { text-align: center; margin-bottom: 28px; }
+    .eyebrow { color: var(--lime); font-size: .76rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; font-size: clamp(2rem, 7vw, 3.65rem); line-height: 1.05; letter-spacing: -.055em; }
+    h1 span { color: var(--lime); }
+    header p { margin: 0; color: var(--muted); }
+    .card { padding: clamp(20px, 5vw, 34px); border: 1px solid var(--line); border-radius: 24px; background: rgba(25,29,41,.92); box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+    .section-title { margin: 0 0 18px; font-size: 1rem; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    label { display: grid; gap: 8px; color: #e5e7ee; font-size: .88rem; font-weight: 700; }
+    label small { color: var(--muted); font-weight: 400; }
+    input, select { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #10131c; color: white; font: inherit; }
+    input:focus, select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(215,255,63,.13); }
+    input::placeholder { color: #777d8c; }
+    .actions { display: flex; gap: 12px; margin-top: 22px; }
+    button { min-height: 50px; border: 0; border-radius: 13px; padding: 0 20px; font: inherit; font-weight: 900; cursor: pointer; transition: transform .15s, filter .15s; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    button:active { transform: translateY(0); }
+    .primary { flex: 1; background: var(--lime); color: #151812; }
+    .secondary { background: #2a2f3d; color: white; }
+    .result { margin-top: 22px; padding: 22px; border: 1px solid rgba(215,255,63,.35); border-radius: 18px; background: linear-gradient(135deg, rgba(215,255,63,.09), rgba(255,99,170,.07)); }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--lime); font-size: .75rem; font-weight: 900; letter-spacing: .14em; }
+    .badge { padding: 6px 9px; border-radius: 99px; background: rgba(215,255,63,.12); letter-spacing: 0; }
+    #excuse { margin: 16px 0 0; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.65; font-weight: 750; }
+    .hint { margin: 16px 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    .pop { animation: pop .28s ease-out; }
+    @keyframes pop { from { opacity: .4; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (max-width: 560px) { .fields { grid-template-columns: 1fr; gap: 13px; } .actions { flex-direction: column; } .secondary { min-height: 46px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">输了？这次真的有理由</div>
+      <h1>斯普拉遁<span>借口</span>生成器</h1>
+      <p>填一点对局情报，给这场失利一个（看似）合理的解释。</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 class="section-title" id="form-title">🎮 对局情报 <span style="color:var(--muted);font-size:.82rem;font-weight:400">（全部选填）</span></h2>
+      <form id="excuse-form">
+        <div class="fields">
+          <label>游戏模式
+            <select id="mode"><option value="">随便什么模式</option><option>占地对战</option><option>蛤蜊对战</option><option>鱼虎对战</option><option>真格区域</option><option>真格塔楼</option><option>真格蛤蜊</option><option>真格鱼虎</option><option>打工</option></select>
+          </label>
+          <label>使用武器 <small>比如：斯普拉射击枪</small>
+            <input id="weapon" type="text" maxlength="32" placeholder="留空也可以">
+          </label>
+          <label>地图 <small>比如：海女美术大学</small>
+            <input id="map" type="text" maxlength="32" placeholder="今天在哪张图？">
+          </label>
+          <label>队友 / 对手称呼 <small>可不填</small>
+            <input id="player" type="text" maxlength="24" placeholder="比如：队友小A">
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">🦑 生成一条借口</button>
+          <button class="secondary" id="copy" type="button" aria-label="复制借口">复制结果</button>
+        </div>
+      </form>
+
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div>
+        <p id="excuse">点击「生成一条借口」，看看这次该怪什么。</p>
+      </section>
+      <p class="hint">借口仅供娱乐，真正的强者……下把再赢回来！</p>
+    </section>
+  </main>
+  <script>
+    const excuses = [
+      { tag: '网络玄学', text: (c) => `刚才${c.mode}那局，我的延迟突然开始玩捉迷藏了${c.map ? `，尤其是在${c.map}` : ''}。不是我没打中，是墨水比我晚到了半秒。` },
+      { tag: '武器不背锅', text: (c) => `这把${c.weapon ? `用${c.weapon}` : '拿着这把武器'}手感还在加载中。再给它一局，它一定能理解我的操作。` },
+      { tag: '地图有想法', text: (c) => `${c.map ? `${c.map}这张图` : '这张图'}今天的地形明显不太对劲，连墨水都往奇怪的方向流。` },
+      { tag: '战术安排', text: (c) => `我刚才是在测试一种全新的战术：先让对面放松警惕。至于什么时候反击……还在计划中。` },
+      { tag: '视线被挡', text: (c) => `刚刚不是没看到对面，是屏幕里的墨水太有存在感了。战场信息量过大，眼睛需要缓冲一下。` },
+      { tag: '队友协作', text: (c) => `${c.player ? `${c.player}刚好` : '队友们刚好'}和我选择了完全不同的作战路线。我们不是走散了，是在进行多线包抄！` },
+      { tag: '手柄状态', text: (c) => `手柄刚才好像偷偷把灵敏度调成了「自由发挥」模式，我的准星有自己的想法。` },
+      { tag: '状态调整', text: (c) => `前半场我是在适应节奏，后半场我是在研究对面的打法。结算画面来得太快，没来得及进入认真模式。` },
+      { tag: '墨水不足', text: (c) => `关键时刻墨水刚好见底！我本来已经想好一整套漂亮操作，可惜墨水槽没能跟上我的梦想。` },
+      { tag: '神秘干扰', text: (c) => `刚才房间里的气场不太对，感觉连章鱼都在和我作对。下局换个房间，运气肯定会回来。` },
+      { tag: '打工专属', text: (c) => `刚才我是在观察鲑鱼的行动规律。观察得太投入，稍微忘了把蛋运回去而已。` },
+      { tag: '最后一秒', text: (c) => `最后那一下差一点就赢了！这个「差一点」已经非常接近胜利了，下次只要再接近一点点就好。` }
+    ];
+    const form = document.querySelector('#excuse-form');
+    const output = document.querySelector('#excuse');
+    const tag = document.querySelector('#tag');
+    let lastIndex = -1;
+
+    function generate() {
+      const context = {
+        mode: document.querySelector('#mode').value,
+        weapon: document.querySelector('#weapon').value.trim(),
+        map: document.querySelector('#map').value.trim(),
+        player: document.querySelector('#player').value.trim()
+      };
+      let index;
+      do { index = Math.floor(Math.random() * excuses.length); } while (excuses.length > 1 && index === lastIndex);
+      lastIndex = index;
+      const item = excuses[index];
+      output.textContent = item.text(context);
+      tag.textContent = item.tag;
+      output.classList.remove('pop');
+      void output.offsetWidth;
+      output.classList.add('pop');
+    }
+
+    form.addEventListener('submit', (event) => { event.preventDefault(); generate(); });
+    document.querySelector('#copy').addEventListener('click', async () => {
+      const text = output.textContent;
+      if (text.startsWith('点击「生成')) {
+        tag.textContent = '先生成一条';
+        return;
+      }
+      const button = document.querySelector('#copy');
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = '已复制 ✓';
+        setTimeout(() => { button.textContent = '复制结果'; }, 1400);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = '选中结果，请复制';
+        setTimeout(() => { button.textContent = '复制结果'; selection.removeAllRanges(); }, 1800);
+      }
+    });
+  </script>
+</body>
+</html>
