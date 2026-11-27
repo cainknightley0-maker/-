@@ -35,14 +35,16 @@
         <div class="actions"><button class="primary" type="submit">🦑 借口来了</button><button class="secondary" id="copy" type="button">复制借口</button></div>
       </form>
       <section class="result" aria-live="polite" aria-atomic="true"><div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div><div class="excuse-parts" id="excuse-parts"><input type="text" readonly aria-label="借口内容" value="先选好游戏模式，再按「借口来了」生成一条。"></div></section>
-      <p class="hint">当前通用借口库 3 条。之后可继续补充通用借口，以及基于武器、地图和模式的专用借口。<br>“开挂”仅为夸张玩笑，不代表对任何玩家的真实指控。</p>
+      <p class="hint">当前通用借口库 5 条。之后可继续补充通用借口，以及主武器、副武器、特殊武器和地图专用借口。<br>“开挂”仅为夸张玩笑，不代表对任何玩家的真实指控。</p>
     </section>
   </main>
   <script>
     const generalExcuses=[
       {tag:'网络玄学',text:'对面 网卡得像开挂'},
       {tag:'神秘现象',text:'对面 开挂了！'},
-      {tag:'队友协作',text:'队鱿 是不是在演'}
+      {tag:'队友协作',text:'队鱿 是不是在演'},
+      {tag:'匹配机制',text:'匹配机制 发力了'},
+      {tag:'武器对位',text:'武器对位 烂得好崩溃'}
     ];
     const form=document.querySelector('#excuse-form');
     const parts=document.querySelector('#excuse-parts');
@@ -54,7 +56,6 @@
       const input=document.querySelector(`#${side}-input`),value=input.value.trim(),limit=side==='teammate'?3:4;
       if(!value)return;
       if(selections[side].length>=limit){errorOutput.textContent=`${side==='teammate'?'队友':'对面'}武器最多添加${limit}个。`;return;}
-      // Same weapon can be selected multiple times; each selection counts toward the limit.
       selections[side].push(value);input.value='';errorOutput.textContent='';renderChips(side);
     }
     function renderChips(side){
@@ -62,10 +63,9 @@
       selections[side].forEach((weapon,index)=>{const chip=document.createElement('span');chip.className='chip';const label=document.createElement('span');label.textContent=weapon;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',`移除第${index+1}个${weapon}`);remove.addEventListener('click',()=>{selections[side].splice(index,1);renderChips(side);});chip.append(label,remove);container.append(chip);});
     }
     document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>addWeapon(button.dataset.add)));
-    ['teammate','opponent'].forEach(side=>document.querySelector(`#${side}-input`).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addWeapon(side);}}));
+    ['teammate','opponent'].forEach(side=>document.querySelector(`#${side}-input`).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventEvent();addWeapon(side);}}));
     function displayExcuse(text){
       parts.replaceChildren();
-      // Split only at the first whitespace: one word gets one field; two parts stay side-by-side.
       const match=text.trim().match(/^(\S+)(?:\s+([\s\S]+))?$/);
       const values=match&&match[2]?[match[1],match[2]]:[text.trim()];
       values.forEach((value,index)=>{const input=document.createElement('input');input.type='text';input.readOnly=true;input.value=value;input.setAttribute('aria-label',values.length===2?`借口第${index+1}部分`:'借口内容');parts.append(input);});
