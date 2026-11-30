@@ -1,118 +1,87 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10131c">
-  <title>斯普拉遁借口生成器</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#10131c"><title>斯普拉遁借口生成器</title>
   <style>
-    :root{color-scheme:dark;--ink:#10131c;--muted:#a4a9b8;--lime:#d7ff3f;--pink:#ff63aa;--line:rgba(255,255,255,.12)}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 85% 4%,rgba(255,99,170,.15),transparent 30%),radial-gradient(ellipse at 8% 85%,rgba(215,255,63,.12),transparent 34%),var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;display:grid;place-items:center;padding:28px 16px}
-    .shell{width:min(100%,760px)}header{text-align:center;margin-bottom:28px}.eyebrow{color:var(--lime);font-size:.76rem;font-weight:900;letter-spacing:.2em;opacity:0;animation:fade .8s ease .1s forwards}h1{margin:10px 0;font-size:clamp(2rem,7vw,3.65rem);line-height:1.15;opacity:0;animation:fade 1s ease .3s forwards}h1 span{color:var(--lime)}header p{margin:0;color:var(--muted);opacity:0;animation:fade .8s ease .7s forwards}
-    .card{padding:clamp(20px,5vw,34px);border:1px solid var(--line);border-radius:24px;background:rgba(25,29,41,.94);box-shadow:0 24px 80px #0005;opacity:0;animation:fade .7s ease .9s forwards}.section-title{margin:0 0 18px;font-size:1rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;align-content:start;gap:8px;color:#e5e7ee;font-size:.88rem;font-weight:700}.field small{color:var(--muted);font-weight:400}.wide{grid-column:1/-1}input,select{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--line);border-radius:12px;outline:none;background:#10131c;color:#fff;font:inherit}input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #d7ff3f22}input::placeholder{color:#777d8c}.required{color:var(--pink)}
-    .multi-row{display:flex;gap:8px}.multi-row input{min-width:0}.add-button{min-height:48px;padding:0 15px;border-radius:12px;background:#2a2f3d;color:#fff;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#252a38;font-size:.8rem}.chip button{min-height:0;padding:0;color:var(--pink);background:transparent;font-size:1rem;line-height:1}
-    .actions{display:flex;gap:12px;margin-top:12px}button{min-height:50px;border:0;border-radius:13px;padding:0 20px;font:inherit;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:translateY(0)}.primary{flex:1;background:var(--lime);color:#151812}.secondary{background:#2a2f3d;color:#fff}.error{min-height:1.3em;margin:9px 0 0;color:#ff9abd;font-size:.82rem}
-    .result{margin-top:12px;padding:22px;border:1px solid #d7ff3f59;border-radius:18px;background:linear-gradient(135deg,#d7ff3f17,#ff63aa12)}.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--lime);font-size:.75rem;font-weight:900;letter-spacing:.14em}.badge{padding:6px 9px;border-radius:99px;background:#d7ff3f1f;letter-spacing:0}.excuse-parts{display:flex;align-items:center;gap:10px;margin-top:16px}.excuse-parts input{flex:1;min-width:0;min-height:58px;padding:8px 12px;border-color:#ffffff26;background:#10131caa;text-align:center;font-size:clamp(1.05rem,3vw,1.45rem);font-weight:800}.hint{margin:16px 0 0;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}.pop{animation:pop .28s ease-out}@keyframes fade{to{opacity:1}}@keyframes pop{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:560px){.fields{grid-template-columns:1fr;gap:13px}.wide{grid-column:auto}.actions{flex-direction:column}.secondary{min-height:46px}.excuse-parts{gap:7px}.excuse-parts input{padding:7px;font-size:1.05rem}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    :root{color-scheme:dark;--ink:#10131c;--muted:#a4a9b8;--lime:#d7ff3f;--pink:#ff63aa;--line:rgba(255,255,255,.12)}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 85% 4%,rgba(255,99,170,.15),transparent 30%),radial-gradient(ellipse at 8% 85%,rgba(215,255,63,.12),transparent 34%),var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;display:grid;place-items:center;padding:28px 16px}.shell{width:min(100%,760px)}header{text-align:center;margin-bottom:28px}.eyebrow{color:var(--lime);font-size:.76rem;font-weight:900;letter-spacing:.2em}h1{margin:10px 0;font-size:clamp(2rem,7vw,3.65rem);line-height:1.15}h1 span{color:var(--lime)}header p{margin:0;color:var(--muted)}.card{padding:clamp(20px,5vw,34px);border:1px solid var(--line);border-radius:24px;background:rgba(25,29,41,.94);box-shadow:0 24px 80px #0005}.section-title{margin:0 0 18px;font-size:1rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;gap:8px;color:#e5e7ee;font-size:.88rem;font-weight:700}.field small{color:var(--muted);font-weight:400}.wide{grid-column:1/-1}input,select{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--line);border-radius:12px;outline:none;background:#10131c;color:#fff;font:inherit}.required{color:var(--pink)}.multi-row{display:flex;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#252a38}.chip button{color:var(--pink);background:none;min-height:0;padding:0}.actions{display:flex;gap:12px;margin-top:12px}button{min-height:50px;border:0;border-radius:13px;padding:0 20px;font:inherit;font-weight:900;cursor:pointer}.primary{flex:1;background:var(--lime);color:#151812}.secondary{background:#2a2f3d;color:#fff}.error{min-height:1.3em;color:#ff9abd;font-size:.82rem}.result{margin-top:12px;padding:22px;border:1px solid #d7ff3f59;border-radius:18px;background:linear-gradient(135deg,#d7ff3f17,#ff63aa12)}.result-top{display:flex;justify-content:space-between;color:var(--lime);font-size:.75rem;font-weight:900}.badge{padding:6px 9px;border-radius:99px;background:#d7ff3f1f}.excuse-parts{display:flex;align-items:center;gap:10px;margin-top:16px}.excuse-parts input{flex:1;min-width:0;min-height:58px;text-align:center;font-size:clamp(1.05rem,3vw,1.45rem);font-weight:800}.hint{color:var(--muted);font-size:.8rem;text-align:center}@media(max-width:560px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}.actions{flex-direction:column}.excuse-parts{gap:7px}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header><div class="eyebrow">战败理由生成系统 · 仅供娱乐</div><h1>输了？这次真的有借口<span>！</span></h1><p>输入对局情报，让本生成器替你复盘（或者找个理由）。</p></header>
-    <section class="card" aria-labelledby="form-title">
-      <h2 class="section-title" id="form-title">🎮 对局情报</h2>
-      <form id="excuse-form">
-        <div class="fields">
-          <label class="field wide" for="mode">游戏模式 <span class="required">*必选</span><select id="mode" required><option value="" disabled selected>请选择本场模式</option><option>占地对战</option><option>真格区域</option><option>真格塔楼</option><option>真格鱼虎</option><option>真格蛤蜊</option></select></label>
-          <label class="field" for="my-weapon">我的武器<input id="my-weapon" maxlength="40" placeholder="输入武器名称（选填）"><small>武器库待补充。</small></label>
-          <label class="field" for="map">地图<input id="map" maxlength="40" placeholder="输入地图名称（选填）"><small>地图库待补充。</small></label>
-          <div class="field"><span>队友武器 <small>选填，最多三个；允许重复</small></span><div class="multi-row"><input id="teammate-input" maxlength="40" placeholder="输入后按添加"><button class="add-button" type="button" data-add="teammate">添加</button></div><div class="chips" id="teammate-chips" aria-live="polite"></div></div>
-          <div class="field"><span>对面武器 <small>选填，最多四个；允许重复</small></span><div class="multi-row"><input id="opponent-input" maxlength="40" placeholder="输入后按添加"><button class="add-button" type="button" data-add="opponent">添加</button></div><div class="chips" id="opponent-chips" aria-live="polite"></div></div>
-        </div>
-        <p class="error" id="form-error" role="alert"></p>
-        <div class="actions"><button class="primary" type="submit">🦑 借口来了</button><button class="secondary" id="copy" type="button">复制借口</button></div>
-      </form>
-      <section class="result" aria-live="polite" aria-atomic="true"><div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div><div class="excuse-parts" id="excuse-parts"><input type="text" readonly aria-label="借口内容" value="先选好游戏模式，再按「借口来了」生成一条。"></div></section>
-      <p class="hint">通用借口与当前模式的专用借口会合并随机抽取。<br>“开挂”仅为夸张玩笑，不代表任何真实指控。</p>
-    </section>
-  </main>
-  <script>
-    const generalExcuses=[
-      {tag:'网络玄学',text:'对面 网卡得像开挂'},
-      {tag:'神秘现象',text:'对面 开挂了！'},
-      {tag:'队友协作',text:'队鱿 是不是在演'},
-      {tag:'匹配机制',text:'匹配机制 发力了'},
-      {tag:'武器对位',text:'武器对位 烂得好崩溃'}
-    ];
-    const modeExcuses={
-      '占地对战':['队友 怎么不涂地','队友 怎么不涂家','最后半分钟被翻盘'],
-      '真格区域':['对面 怎么老停区','队友 为什么不涂区','没人前压？'],
-      '真格塔楼':['队友 为什么不站塔'],
-      '真格蛤蜊':['我大蛤蜊呢','我小蛤蜊呢','没人捡蛤蜊！'],
-      '真格鱼虎':['鱼虎失踪了','队友 为什么不拿鱼','队友 怎么一直在抢鱼','队友 不会拿鱼就别拿','对面 拿鱼技术太吓人了']
-    };
-    const form=document.querySelector('#excuse-form');
-    const parts=document.querySelector('#excuse-parts');
-    const tagOutput=document.querySelector('#tag');
-    const errorOutput=document.querySelector('#form-error');
-    const selections={teammate:[],opponent:[]};
-    let lastKey='';
-
-    function addWeapon(side){
-      const input=document.querySelector(`#${side}-input`);
-      const value=input.value.trim();
-      const limit=side==='teammate'?3:4;
-      if(!value)return;
-      if(selections[side].length>=limit){errorOutput.textContent=`${side==='teammate'?'队友':'对面'}武器最多添加${limit}个。`;return;}
-      // 允许重复选择，每次添加都单独计入数量上限。
-      selections[side].push(value);input.value='';errorOutput.textContent='';renderChips(side);
-    }
-    function renderChips(side){
-      const box=document.querySelector(`#${side}-chips`);box.replaceChildren();
-      selections[side].forEach((weapon,index)=>{
-        const chip=document.createElement('span');chip.className='chip';
-        const label=document.createElement('span');label.textContent=weapon;
-        const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',`移除第${index+1}个${weapon}`);
-        remove.addEventListener('click',()=>{selections[side].splice(index,1);renderChips(side);});
-        chip.append(label,remove);box.append(chip);
-      });
-    }
-    document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>addWeapon(button.dataset.add)));
-    ['teammate','opponent'].forEach(side=>document.querySelector(`#${side}-input`).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addWeapon(side);}}));
-
-    function displayExcuse(text){
-      parts.replaceChildren();
-      const trimmed=text.trim();
-      // 有空格时只在第一个空格处分成左右两框；没有空格则完整显示在一个框中。
-      const match=trimmed.match(/^(\S+)\s+([\s\S]+)$/);
-      const values=match?[match[1],match[2]]:[trimmed];
-      values.forEach((value,index)=>{
-        const input=document.createElement('input');input.type='text';input.readOnly=true;input.value=value;
-        input.setAttribute('aria-label',values.length===2?`借口第${index+1}部分`:'借口内容');parts.append(input);
-      });
-      parts.classList.remove('pop');void parts.offsetWidth;parts.classList.add('pop');
-    }
-
-    form.addEventListener('submit',event=>{
-      event.preventDefault();errorOutput.textContent='';
-      const mode=document.querySelector('#mode').value;
-      if(!mode){errorOutput.textContent='请先选择游戏模式。';document.querySelector('#mode').focus();return;}
-      const candidates=[
-        ...generalExcuses.map((item,index)=>({key:`general-${index}`,tag:`通用借口 · ${item.tag}`,text:item.text})),
-        ...(modeExcuses[mode]||[]).map((text,index)=>({key:`mode-${mode}-${index}`,tag:`对战模式 · ${mode}`,text}))
-      ];
-      let choice;
-      do{choice=candidates[Math.floor(Math.random()*candidates.length)];}while(candidates.length>1&&choice.key===lastKey);
-      lastKey=choice.key;displayExcuse(choice.text);tagOutput.textContent=choice.tag;
-    });
-
-    document.querySelector('#copy').addEventListener('click',async()=>{
-      const text=[...parts.querySelectorAll('input')].map(input=>input.value).join(' ');
-      if(text.startsWith('先选好游戏模式')){errorOutput.textContent='请先选模式并生成一条借口。';return;}
-      try{await navigator.clipboard.writeText(text);const button=document.querySelector('#copy');button.textContent='已复制 ✓';setTimeout(()=>button.textContent='复制借口',1400);}
-      catch{errorOutput.textContent='当前浏览器无法直接复制，请手动选中借口文本。';}
-    });
-  </script>
+<main class="shell">
+<header><div class="eyebrow">战败理由生成系统 · 仅供娱乐</div><h1>输了？这次真的有借口<span>！</span></h1><p>输入对局情报，随机生成一条解释。</p></header>
+<section class="card">
+<h2 class="section-title">🎮 对局情报</h2>
+<form id="excuse-form">
+<div class="fields">
+<label class="field wide">游戏模式 <span class="required">*必选</span><select id="mode" required><option value="" disabled selected>请选择本场模式</option><option>占地对战</option><option>真格区域</option><option>真格塔楼</option><option>真格鱼虎</option><option>真格蛤蜊</option></select></label>
+<label class="field">我的武器<input id="my-weapon" maxlength="40" placeholder="输入武器名称（选填）"></label><label class="field">地图<input id="map" maxlength="40" placeholder="输入地图名称（选填）"></label>
+<div class="field"><span>队友武器 <small>最多三个；允许重复</small></span><div class="multi-row"><input id="teammate-input"><button type="button" data-add="teammate">添加</button></div><div class="chips" id="teammate-chips"></div></div>
+<div class="field"><span>对面武器 <small>最多四个；允许重复</small></span><div class="multi-row"><input id="opponent-input"><button type="button" data-add="opponent">添加</button></div><div class="chips" id="opponent-chips"></div></div>
+</div><p class="error" id="form-error"></p><div class="actions"><button class="primary" type="submit">🦑 借口来了</button><button class="secondary" id="copy" type="button">复制借口</button></div>
+</form>
+<section class="result"><div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div><div class="excuse-parts" id="excuse-parts"><input readonly value="先选好游戏模式，再按「借口来了」生成一条。"></div></section>
+<p class="hint">通用借口与符合条件的对战模式专用借口合并随机抽取。</p>
+</section>
+</main>
+<script>
+const generalExcuses=[
+{tag:'通用借口',text:'对面 网卡得像开挂'},
+{tag:'通用借口',text:'对面 开挂了！'},
+{tag:'通用借口',text:'队鱿 是不是在演'},
+{tag:'通用借口',text:'匹配机制 发力了'},
+{tag:'通用借口',text:'武器对位 烂得好崩溃'},
+{tag:'通用借口',text:'灵敏度没调好打不起来'},
+{tag:'通用借口',text:'手柄漂移了准星自己跑'},
+{tag:'通用借口',text:'网络延迟打中了但没判定'},
+{tag:'通用借口',text:'上一个模式的手感还没切过来'},
+{tag:'通用借口',text:'队友全程在家鱿一个打四个'},
+{tag:'通用借口',text:'队友复活就送没法玩'},
+{tag:'通用借口',text:'鱿来这里叫烂了没人理'},
+{tag:'通用借口',text:'匹配系统针对鱿'},
+{tag:'通用借口',text:'射程霸凌，无解'},
+{tag:'通用借口',text:'对面可能是xp30过来炸鱼的'},
+{tag:'通用借口',text:'队鱿不推分'},
+{tag:'通用借口',text:'最后30秒被翻盘，纯运气'},
+{tag:'通用借口',text:'今天手冷，这把是热身局'},
+{tag:'通用借口',text:'武器调整还没适应'},
+{tag:'通用借口',text:'刚才那把是练武器，不算'},
+{tag:'通用借口',text:'鱿网线被猫踩了'},
+{tag:'通用借口',text:'这把不算，鱿还没进状态'},
+{tag:'通用借口',text:'鱿是在做武器研究，输赢不重要'},
+{tag:'通用借口',text:'这局鱿在测试新配装，数据收集'},
+{tag:'通用借口',text:'任天堂服务器在日本，鱿这边延迟高是地理歧视'},
+{tag:'通用借口',text:'任天堂针对鱿账号，连续给鱿排克制武器'},
+{tag:'通用借口',text:'鱿家猫踩了我的Pro手柄，方向自己飘'},
+{tag:'通用借口',text:'刚才好像地震了，鱿手一抖'},
+{tag:'通用借口',text:'太阳黑子活动影响了鱿手柄信号'},
+{tag:'通用借口',text:'坐的椅子高度不对，影响aim'},
+{tag:'通用借口',text:'房间湿度太高，手柄打滑'},
+{tag:'通用借口',text:'网络被微波炉干扰了'},
+{tag:'通用借口',text:'对面四个人是同一个WiFi，组队炸鱼'},
+{tag:'通用借口',text:'匹配池里全是代练'},
+{tag:'通用借口',text:'对面是任天堂员工，内部号'},
+{tag:'通用借口',text:'刚才在练左手，右手才是主力'},
+{tag:'通用借口',text:'鱿是来收集对战数据的，输赢是变量'},
+{tag:'通用借口',text:'眼镜起雾了，看不清对面'},
+{tag:'通用借口',text:'耳机没电了，听不到声，纯瞎打'},
+{tag:'通用借口',text:'其实鱿在打另一款游戏，斯普拉遁是副屏'},
+{tag:'通用借口',text:'这局是鱿家狗在玩，鱿刚回来'},
+{tag:'通用借口',text:'鱿故意输的，为了掉段去虐菜'},
+{tag:'通用借口',text:'对面用了鱿的旧配装，鱿下不去手'}
+];
+const modeExcuses={
+'占地对战':['队友 怎么不涂地','队友 怎么不涂家','最后半分钟被翻盘'],
+'真格区域':['对面 怎么老停区','队友 为什么不涂区','没人前压？'],
+'真格塔楼':['队友 为什么不站塔'],
+'真格蛤蜊':['我大蛤蜊呢','我小蛤蜊呢','没人捡蛤蜊！'],
+'真格鱼虎':['鱼虎失踪了','队友 为什么不拿鱼','队友 怎么一直在抢鱼','队友 不会拿鱼就别拿','对面 拿鱼技术太吓人了']
+};
+const form=document.querySelector('#excuse-form'),parts=document.querySelector('#excuse-parts'),tag=document.querySelector('#tag'),error=document.querySelector('#form-error'),selections={teammate:[],opponent:[]};let lastKey='';
+function addWeapon(side){const input=document.querySelector(`#${side}-input`),value=input.value.trim(),limit=side==='teammate'?3:4;if(!value)return;if(selections[side].length>=limit){error.textContent=`最多添加${limit}个武器。`;return}selections[side].push(value);input.value='';renderChips(side)}
+function renderChips(side){const box=document.querySelector(`#${side}-chips`);box.replaceChildren();selections[side].forEach((weapon,index)=>{const chip=document.createElement('span');chip.className='chip';chip.append(document.createTextNode(weapon));const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.addEventListener('click',()=>{selections[side].splice(index,1);renderChips(side)});chip.append(remove);box.append(chip)})}
+document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>addWeapon(button.dataset.add)));
+function displayExcuse(text){parts.replaceChildren();const match=text.trim().match(/^(\S+)\s+([\s\S]+)$/),values=match?[match[1],match[2]]:[text.trim()];values.forEach((value,index)=>{const input=document.createElement('input');input.readOnly=true;input.value=value;parts.append(input)})}
+form.addEventListener('submit',event=>{event.preventDefault();const mode=document.querySelector('#mode').value;if(!mode){error.textContent='请先选择游戏模式。';return}const candidates=[...generalExcuses.map((item,index)=>({key:`g-${index}`,...item})),...(modeExcuses[mode]||[]).map((text,index)=>({key:`m-${index}`,tag:'对战模式专用借口',text}))];let choice;do{choice=candidates[Math.floor(Math.random()*candidates.length)]}while(candidates.length>1&&choice.key===lastKey);lastKey=choice.key;displayExcuse(choice.text);tag.textContent=choice.tag});
+</script>
 </body>
 </html>
