@@ -8,7 +8,7 @@
 </head>
 <body>
 <main class="shell">
-<header><div class="eyebrow">战败理由生成系统 · 仅供娱乐</div><h1>输了？这次真的有借口<span>！</span></h1><p>输入对局情报，随机生成一条解释。</p></header>
+<header><div class="eyebrow">战败理由生成系统 · 仅供娱乐</div><h1>输了？这次真的有理由<span>！</span></h1><p>输入对局情报，随机生成一条解释。</p></header>
 <button type="button" class="admin-toggle" id="admin-toggle">管理员入口</button>
 <section class="card">
 <h2 class="section-title">🎮 对局情报</h2>
@@ -16,19 +16,19 @@
 <div class="fields">
 <label class="field wide">游戏模式 <span class="required">*必选</span><select id="mode" required><option value="" disabled selected>请选择本场模式</option><option>占地对战</option><option>真格区域</option><option>真格塔楼</option><option>真格鱼虎</option><option>真格蛤蜊</option></select></label>
 <label class="field">我的武器<input id="my-weapon" maxlength="40" placeholder="输入武器名称（选填）"></label><label class="field">地图<input id="map" maxlength="40" placeholder="输入地图名称（选填）"></label>
-<div class="field"><span>队友武器 <small>最多三个；允许重复</small></span><div class="multi-row"><input id="teammate-input"><button type="button" data-add="teammate">添加</button></div><div class="chips" id="teammate-chips"></div></div>
-<div class="field"><span>对面武器 <small>最多四个；允许重复</small></span><div class="multi-row"><input id="opponent-input"><button type="button" data-add="opponent">添加</button></div><div class="chips" id="opponent-chips"></div></div>
+<div class="field"><span>队友武器 <small>最多三个</small></span><div class="multi-row"><input id="teammate-input"><button type="button" data-add="teammate">添加</button></div><div class="chips" id="teammate-chips"></div></div>
+<div class="field"><span>对面武器 <small>最多四个</small></span><div class="multi-row"><input id="opponent-input"><button type="button" data-add="opponent">添加</button></div><div class="chips" id="opponent-chips"></div></div>
 </div><p class="error" id="form-error"></p><div class="actions"><button class="primary" type="submit">🦑 借口来了</button><button class="secondary" id="copy" type="button">复制借口</button></div>
 </form>
 <section class="result"><div class="result-top"><span>本场战败报告</span><span class="badge" id="tag">等待开局</span></div><div class="excuse-parts" id="excuse-parts"><input readonly value="先选好游戏模式，再按「借口来了」生成一条。"></div>
-<div class="like-widget"><button id="like-button" type="button" disabled>👍 点赞</button><span>全站赞数：<b id="like-count">0</b></span><span id="like-status" aria-live="polite"></span></div>
+<div class="like-widget"><button id="like-button" type="button" disabled>👍 点赞</button><span>累计赞数：<b id="like-count">0</b></span><span id="like-status" aria-live="polite"></span></div>
 </section>
 <p class="hint">通用借口与符合条件的对战模式专用借口合并随机抽取。</p>
 
 <section class="guestbook">
-<h2>💬 留言板</h2>
+<h2>💬 留言板（匿名）</h2>
 <form id="message-form">
-<textarea id="message-input" maxlength="500" placeholder="写下一条留言（提交后需要管理员审核）"></textarea>
+<textarea id="message-input" maxlength="500" placeholder="写下一条留言（默认不公开）"></textarea>
 <div class="guestbook-actions"><button type="submit">提交留言</button><span class="guestbook-status" id="message-status" aria-live="polite"></span></div>
 </form>
 <div class="message-list" id="message-list"></div>
@@ -45,49 +45,49 @@
 </main>
 <script>
 const generalExcuses=[
-{tag:'通用借口',text:'对面 网卡得像开挂'},
-{tag:'通用借口',text:'对面 开挂了！'},
-{tag:'通用借口',text:'队鱿 是不是在演'},
-{tag:'通用借口',text:'匹配机制 发力了'},
-{tag:'通用借口',text:'武器对位 烂得好崩溃'},
-{tag:'通用借口',text:'灵敏度没调好打不起来'},
-{tag:'通用借口',text:'手柄漂移了准星自己跑'},
-{tag:'通用借口',text:'网络延迟打中了但没判定'},
-{tag:'通用借口',text:'上一个模式的手感还没切过来'},
-{tag:'通用借口',text:'队友全程在家鱿一个打四个'},
-{tag:'通用借口',text:'队友复活就送没法玩'},
-{tag:'通用借口',text:'鱿来这里叫烂了没人理'},
-{tag:'通用借口',text:'匹配系统针对鱿'},
-{tag:'通用借口',text:'射程霸凌，无解'},
-{tag:'通用借口',text:'对面可能是xp30过来炸鱼的'},
-{tag:'通用借口',text:'队鱿不推分'},
-{tag:'通用借口',text:'最后30秒被翻盘，纯运气'},
-{tag:'通用借口',text:'今天手冷，这把是热身局'},
-{tag:'通用借口',text:'武器调整还没适应'},
-{tag:'通用借口',text:'刚才那把是练武器，不算'},
-{tag:'通用借口',text:'鱿网线被猫踩了'},
-{tag:'通用借口',text:'这把不算，鱿还没进状态'},
-{tag:'通用借口',text:'鱿是在做武器研究，输赢不重要'},
-{tag:'通用借口',text:'这局鱿在测试新配装，数据收集'},
-{tag:'通用借口',text:'任天堂服务器在日本，鱿这边延迟高是地理歧视'},
-{tag:'通用借口',text:'任天堂针对鱿账号，连续给鱿排克制武器'},
-{tag:'通用借口',text:'鱿家猫踩了我的Pro手柄，方向自己飘'},
-{tag:'通用借口',text:'刚才好像地震了，鱿手一抖'},
-{tag:'通用借口',text:'太阳黑子活动影响了鱿手柄信号'},
-{tag:'通用借口',text:'坐的椅子高度不对，影响aim'},
-{tag:'通用借口',text:'房间湿度太高，手柄打滑'},
-{tag:'通用借口',text:'网络被微波炉干扰了'},
-{tag:'通用借口',text:'对面四个人是同一个WiFi，组队炸鱼'},
-{tag:'通用借口',text:'匹配池里全是代练'},
-{tag:'通用借口',text:'对面是任天堂员工，内部号'},
+{tag:'通用',text:'对面 网卡得像开挂'},
+{tag:'通用',text:'对面 开挂了！'},
+{tag:'通用',text:'队鱿 是不是在演'},
+{tag:'通用',text:'匹配机制 发力了'},
+{tag:'通用',text:'武器对位 烂得好崩溃'},
+{tag:'通用',text:'灵敏度没调好打不起来'},
+{tag:'通用',text:'手柄漂移了准星自己跑'},
+{tag:'通用',text:'网络延迟打中了但没判定'},
+{tag:'通用',text:'上一个模式的手感还没切过来'},
+{tag:'通用',text:'队友全程在家鱿一个打四个'},
+{tag:'通用',text:'队友复活就送没法玩'},
+{tag:'通用',text:'鱿来这里叫烂了没人理'},
+{tag:'通用',text:'匹配系统针对鱿'},
+{tag:'通用',text:'射程霸凌，无解'},
+{tag:'通用',text:'对面可能是xp30过来炸鱼的'},
+{tag:'通用',text:'队鱿不推分'},
+{tag:'通用',text:'最后30秒被翻盘，纯运气'},
+{tag:'通用',text:'今天手冷，这把是热身局'},
+{tag:'通用',text:'武器调整还没适应'},
+{tag:'通用',text:'刚才那把是练武器，不算'},
+{tag:'通用',text:'鱿网线被猫踩了'},
+{tag:'通用',text:'这把不算，鱿还没进状态'},
+{tag:'通用',text:'鱿是在做武器研究，输赢不重要'},
+{tag:'通用',text:'这局鱿在测试新配装，数据收集'},
+{tag:'通用',text:'任天堂服务器在日本，鱿这边延迟高是地理歧视'},
+{tag:'通用',text:'任天堂针对鱿账号，连续给鱿排克制武器'},
+{tag:'通用',text:'鱿家猫踩了我的Pro手柄，方向自己飘'},
+{tag:'通用',text:'刚才好像地震了，鱿手一抖'},
+{tag:'通用',text:'太阳黑子活动影响了鱿手柄信号'},
+{tag:'通用',text:'坐的椅子高度不对，影响aim'},
+{tag:'通用',text:'房间湿度太高，手柄打滑'},
+{tag:'通用',text:'网络被微波炉干扰了'},
+{tag:'通用',text:'对面四个是同一个WiFi，组队炸鱼'},
+{tag:'通用',text:'匹配池里全是代练'},
+{tag:'通用',text:'对面是任天堂员工，内部号'},
 {tag:'通用借口',text:'刚才在练左手，右手才是主力'},
 {tag:'通用借口',text:'鱿是来收集对战数据的，输赢是变量'},
 {tag:'通用借口',text:'眼镜起雾了，看不清对面'},
 {tag:'通用借口',text:'耳机没电了，听不到声，纯瞎打'},
 {tag:'通用借口',text:'其实鱿在打另一款游戏，斯普拉遁是副屏'},
-{tag:'通用借口',text:'这局是鱿家狗在玩，鱿刚回来'},
-{tag:'通用借口',text:'鱿故意输的，为了掉段去虐菜'},
-{tag:'通用借口',text:'对面用了鱿的旧配装，鱿下不去手'}
+{tag:'通用',text:'这局是鱿家狗在玩，鱿刚回来'},
+{tag:'通用',text:'鱿故意输的，为了掉段去虐菜'},
+{tag:'通用',text:'对面用了鱿的旧配装，鱿下不去手'}
 ];
 const modeExcuses={
 '占地对战':['队友 怎么不涂地','队友 怎么不涂家','最后半分钟被翻盘'],
