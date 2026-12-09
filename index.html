@@ -22,7 +22,9 @@
 <p class="hint">借口随机抽取 仅供娱乐 不构成对任何武器使的攻击</p>
 <section class="guestbook"><h2>💬 匿名留言板</h2><form id="message-form"><textarea id="message-input" maxlength="500" placeholder="写下一条留言（默认不公开）"></textarea><div class="guestbook-actions"><button type="submit">提交留言</button><span class="guestbook-status" id="message-status" aria-live="polite"></span></div></form><div class="message-list" id="message-list"></div><div class="admin-panel" id="admin-panel"><div class="fields"><label class="field">管理员 ID<input id="admin-id" autocomplete="username"></label><label class="field">密码<input id="admin-password" type="password" autocomplete="current-password"></label></div><div class="guestbook-actions" style="margin-top:10px"><button type="button" id="admin-login">登录</button><button type="button" id="admin-logout" class="secondary">退出</button><span class="guestbook-status" id="admin-status"></span></div><div id="admin-messages"></div></div></section>
 </section></main>
-<script src="weapon-data.js"></script><script src="conditional-rules.js"></script>
+<script src="weapon-data.js"></script>
+<script src="conditional-rules.js"></script>
+<script src="admin-guestbook.js"></script>
 <script>
 const API='https://excuse-like-api.cainknightley0.workers.dev';
 const maps=['温泉花大峡谷','鬼头刀SPA度假区','十路通高架桥下','真鲭跨海大桥','鱼露遗迹','臭鱼干温泉','竹蛏疏洪道','大比目鱼海运中心','昆布赛道','旗鱼机场','龙宫转运站','鬼蝠魟玛利亚号','醋饭海洋世界','高脚经济特区','鲟鱼造船厂','鱼肉碎金属','贝见亭','鳗鲶区','海女美术大学','金眼鲷美术馆','烟管鱼市场','葱鲔鱼煤矿厂','塔拉波特购物公园','比目鱼住宅区','座头购物中心'];
