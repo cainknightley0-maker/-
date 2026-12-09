@@ -10,19 +10,19 @@ window.fetch=async(...args)=>{
  const headers=new Headers(options.headers||request?.headers||{}),auth=headers.get('Authorization');
  if(auth?.startsWith('Bearer ')){token=auth.slice(7);window.adminGuestbookToken=token}
  if(url.includes('/api/admin/login')&&response.ok){try{const data=await response.clone().json();if(data.token){token=data.token;window.adminGuestbookToken=token}}catch{}}
- if(url.includes('/api/admin/messages')&&!url.includes('/visible')&&!url.includes('/delete')&&response.ok){try{const data=await response.clone().json();if(Array.isArray(data.messages))messages=data.messages}catch{}}
+ if(url.includes('/api/admin/messages')&&!url.includes('/visible')&&response.ok){try{const data=await response.clone().json();if(Array.isArray(data.messages))messages=data.messages}catch{}}
  return response;
 };
 const setStatus=text=>{const el=document.querySelector('#admin-status');if(el)el.textContent=text};
 function getMessage(row){
- const text=row.querySelector(':scope > span')?.textContent||'';
- const match=text.match(/^(公开|隐藏)｜([\s\S]*)$/);
+ const label=row.querySelector(':scope > span')?.textContent||'';
+ const match=label.match(/^(公开|隐藏)｜([\s\S]*)$/);
  if(!match)return null;
  const [,visible,content]=match;
  return messages.find(m=>Boolean(m.visible)===(visible==='公开')&&String(m.content||'')===content)||null;
 }
 function formatTime(message){
- const value=message?.createdAt??message?.created_at??message?.timestamp??message?.created??message?.time;
+ const value=message?.created_at??message?.createdAt??message?.timestamp??message?.created??message?.time;
  if(!value)return '留言时间：暂无时间数据';
  const date=new Date(value);
  return `留言时间：${Number.isNaN(date.getTime())?String(value):date.toLocaleString('zh-CN',{hour12:false})}`;
@@ -33,20 +33,15 @@ async function deleteMessage(message,row,button){
  if(message?.id==null){setStatus('接口未返回留言 ID，无法安全删除。');return}
  if(!confirm(`确定永久删除这条留言？\n\n${message.content||''}`))return;
  button.disabled=true;setStatus('正在删除留言…');
- const headers={Authorization:`Bearer ${token}`,'Content-Type':'application/json'};
- const requests=[
-  ()=>nativeFetch(`${API}/api/admin/messages/delete`,{method:'POST',headers,body:JSON.stringify({id:message.id})}),
-  ()=>nativeFetch(`${API}/api/admin/messages/${encodeURIComponent(message.id)}`,{method:'DELETE',headers})
- ];
- let failure='留言删除接口尚未部署。';
- for(const send of requests){
-  try{
-   const response=await send();
-   if(response.ok){setStatus('留言已删除。');messages=messages.filter(m=>String(m.id)!==String(message.id));row.remove();return}
-   if(response.status!==404&&response.status!==405){let data={};try{data=await response.json()}catch{}failure=data.error||`删除失败（HTTP ${response.status}）`}
-  }catch(error){failure=error.message||failure}
- }
- setStatus(failure);button.disabled=false;
+ try{
+  const response=await nativeFetch(`${API}/api/admin/messages/${encodeURIComponent(message.id)}`,{
+   method:'DELETE',headers:{Authorization:`Bearer ${token}`}
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||`删除失败（HTTP ${response.status}）`);
+  messages=messages.filter(m=>String(m.id)!==String(message.id));
+  row.remove();setStatus('留言已删除。');
+ }catch(error){setStatus(error.message||'删除失败，请稍后重试。');button.disabled=false}
 }
 function enhance(){
  const box=document.querySelector('#admin-messages');if(!box)return;
