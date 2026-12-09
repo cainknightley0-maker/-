@@ -34,13 +34,10 @@ async function deleteMessage(message,row,button){
  if(!confirm(`确定永久删除这条留言？\n\n${message.content||''}`))return;
  button.disabled=true;setStatus('正在删除留言…');
  try{
-  const response=await nativeFetch(`${API}/api/admin/messages/${encodeURIComponent(message.id)}`,{
-   method:'DELETE',headers:{Authorization:`Bearer ${token}`}
-  });
+  const response=await nativeFetch(`${API}/api/admin/messages/${encodeURIComponent(message.id)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||`删除失败（HTTP ${response.status}）`);
-  messages=messages.filter(m=>String(m.id)!==String(message.id));
-  row.remove();setStatus('留言已删除。');
+  messages=messages.filter(m=>String(m.id)!==String(message.id));row.remove();setStatus('留言已删除。');
  }catch(error){setStatus(error.message||'删除失败，请稍后重试。');button.disabled=false}
 }
 function enhance(){
@@ -60,5 +57,21 @@ function init(){
  const style=document.createElement('style');style.textContent='.admin-message-time{display:block;margin-top:5px;color:var(--muted);font-size:.76rem;font-weight:400}.admin-message-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.admin-delete-button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:#713349;color:#fff;font:inherit;font-weight:700;cursor:pointer}.admin-delete-button:disabled{opacity:.55;cursor:wait}@media(max-width:560px){.admin-row{flex-wrap:wrap}.admin-message-actions{margin-left:auto}}';document.head.append(style);
  const box=document.querySelector('#admin-messages');if(box)new MutationObserver(enhance).observe(box,{childList:true,subtree:true});enhance();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+
+// Recovery for the latest index.html typo: one full-width comma in the modeExcuses array
+// prevents the page's entire inline application script from parsing. Re-run that script
+// with only that punctuation corrected, keeping its existing application logic intact.
+function repairPageScript(){
+ if(window.__pageInlineScriptRecovered)return;
+ const broken=[...document.scripts].find(script=>!script.src&&script.textContent.includes('const modeExcuses=')&&script.textContent.includes('，\'对面武器太能涂了\''));
+ if(!broken)return;
+ const corrected=broken.textContent.replace('，\'对面武器太能涂了\'',',\'对面武器太能涂了\'');
+ if(corrected===broken.textContent)return;
+ window.__pageInlineScriptRecovered=true;
+ const replacement=document.createElement('script');
+ replacement.textContent=corrected;
+ broken.insertAdjacentElement('afterend',replacement);
+}
+function start(){init();repairPageScript()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
