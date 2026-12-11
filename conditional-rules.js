@@ -24,8 +24,8 @@ const filter=()=>{if(!list)return;const category=hidden.value;for(const opt of l
 if(list)new MutationObserver(filter).observe(list,{childList:true,subtree:true});
 input.addEventListener('input',filter);input.addEventListener('focus',filter);
 const closeCs=()=>{ul.classList.remove('open');trigger.setAttribute('aria-expanded','false')};
-trigger.addEventListener('click',()=>{const open=ul.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open))});
-ul.addEventListener('click',e=>{const li=e.target.closest('li[data-value]');if(!li)return;const v=li.dataset.value;hidden.value=v;triggerVal.innerHTML=v?`<img src="${iconSrc(v)}" alt="" class="opt-icon" onerror="this.style.display='none'">${v}`:'全部分类';[...ul.children].forEach(x=>x.classList.remove('active'));li.classList.add('active');closeCs();input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(filter)});
+trigger.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.options').forEach(box=>box.classList.remove('open'));const open=ul.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open))});
+ul.addEventListener('click',e=>{e.stopPropagation();const li=e.target.closest('li[data-value]');if(!li)return;const v=li.dataset.value;hidden.value=v;triggerVal.textContent=v||'全部分类';[...ul.children].forEach(x=>x.classList.remove('active'));li.classList.add('active');closeCs();input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(filter)});
 document.addEventListener('click',e=>{if(!cs.contains(e.target))closeCs()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCs()});}
 for(const id of ['map','teammate-input','opponent-input'])optional(document.getElementById(id)?.closest('.field')?.querySelector(':scope > span'));
