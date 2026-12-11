@@ -7,7 +7,47 @@ document.addEventListener('DOMContentLoaded',()=>{
 const style=document.createElement('style');style.textContent='.weapon-picker{display:flex;width:100%;min-width:0;gap:0}.weapon-picker select{flex:0 0 25%;width:25%;min-width:0;padding:10px 5px;border-radius:12px 0 0 12px;white-space:nowrap;overflow:hidden}.weapon-picker input{flex:1 1 75%;width:75%;min-width:0;border-radius:0 12px 12px 0}.multi-row .weapon-picker{flex:1}.options .option[hidden]{display:none!important}.optional-note,.required,.mode-label .required{color:#ff63aa!important;font-size:.76rem;font-weight:700;white-space:nowrap}.excuse-parts{align-items:flex-start!important}.excuse-parts textarea{flex:1 1 0;min-width:0;min-height:58px;height:58px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#10131c;color:#fff;font:800 clamp(1.05rem,3vw,1.45rem)/1.45 system-ui,-apple-system,\"Segoe UI\",\"Noto Sans SC\",sans-serif;text-align:center;white-space:pre-wrap;overflow:hidden;resize:none}@media(max-width:560px){.weapon-picker select{flex-basis:27%;width:27%;font-size:.78rem;padding-inline:3px}.excuse-parts{flex-direction:column}.excuse-parts textarea{width:100%;flex:auto}}';document.head.append(style);
 const weapons=window.WEAPON_DATA?.weapons||[],categories=[...new Set(weapons.map(w=>w.category))];const optional=n=>{if(n&&!n.querySelector('.optional-note')){const x=document.createElement('small');x.className='optional-note';x.textContent='*非必选';n.append(' ',x)}};
 const mode=document.querySelector('#mode');if(mode){mode.required=false;const label=mode.closest('label')?.querySelector('.required');if(label)label.textContent='*非必选';let option=mode.querySelector('option[value="__OPTIONAL_MODE__"]');if(!option){option=document.createElement('option');option.value='__OPTIONAL_MODE__';option.textContent='不指定模式';mode.append(option)}}
-for(const id of ['my-weapon','teammate-input','opponent-input']){const input=document.getElementById(id);if(!input)continue;optional(input.closest('.field')?.querySelector(':scope > span'));const wrap=document.createElement('div');wrap.className='weapon-picker';const select=document.createElement('select');select.setAttribute('aria-label','武器分类');select.innerHTML='<option value="">全部分类</option>'+categories.map(c=>`<option value="${c}">${c}</option>`).join('');const oldParent=input.parentNode;oldParent.insertBefore(wrap,input);wrap.append(select,input);const list=input.closest('.search-box')?.querySelector('.options');const filter=()=>{if(!list)return;const category=select.value;for(const opt of list.querySelectorAll('.option')){const meta=opt.querySelector('small')?.textContent||'';opt.hidden=!!category&&!meta.startsWith(category+' ·')}};if(list)new MutationObserver(filter).observe(list,{childList:true,subtree:true});input.addEventListener('input',filter);input.addEventListener('focus',filter);select.addEventListener('change',()=>{input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(filter)});}
+for(const id of ['my-weapon','teammate-input','opponent-input']){const input=document.getElementById(id);if(!input)continue;optional(input.closest('.field')?.querySelector(':scope > span'));const wrap=document.createElement('div');wrap.className='weapon-picker';
+const csWrap=document.createElement('div');csWrap.style.cssText='position:relative;flex:0 0 25%;width:25%';
+const csBtn=document.createElement('button');csBtn.type='button';csBtn.className='cs-trigger';csBtn.style.cssText='width:100%;border-radius:12px 0 0 12px;padding:10px 5px;height:48px;border:1px solid var(--line);background:#10131c;color:#fff;font-size:.85rem;display:flex;align-items:center;gap:4px;justify-content:center;cursor:pointer;overflow:hidden;white-space:nowrap;min-height:48px;';
+const csVal=document.createElement('span');csVal.className='cs-value';csVal.innerHTML='<span>全部分类</span>';
+csBtn.append(csVal);
+const csList=document.createElement('ul');csList.className='cs-list';csList.style.cssText='display:none;position:absolute;z-index:30;left:0;top:calc(100% + 4px);width:max-content;min-width:100%;margin:0;padding:5px;list-style:none;background:#171b27;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0008;max-height:270px;overflow-y:auto;';
+const optionsHtml = ['全部分类', ...categories].map(c => {
+  const iconSrc = c === '全部分类' ? '' : `pics/${c}.png`;
+  return `<li role="option" data-value="${c === '全部分类' ? '' : c}" style="display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:.84rem;color:#fff">
+    ${iconSrc ? `<img src="${iconSrc}" style="width:1.2em;height:1.2em;object-fit:contain">` : ''}
+    <span>${c}</span>
+  </li>`;
+}).join('');
+csList.innerHTML = optionsHtml;
+csWrap.append(csBtn, csList);
+
+let activeCategory = '';
+csBtn.addEventListener('click', () => {
+  const open = csList.style.display === 'block';
+  csList.style.display = open ? 'none' : 'block';
+  csBtn.setAttribute('aria-expanded', !open);
+});
+csList.addEventListener('click', (e) => {
+  const li = e.target.closest('li');
+  if(!li) return;
+  activeCategory = li.dataset.value;
+  const v = activeCategory || '全部分类';
+  const iconSrc = activeCategory ? `pics/${activeCategory}.png` : '';
+  csVal.innerHTML = `${iconSrc ? `<img src="${iconSrc}" style="width:1em;height:1em;vertical-align:-0.12em;margin-right:4px">` : ''}<span>${v}</span>`;
+  csList.style.display = 'none';
+  csBtn.setAttribute('aria-expanded', 'false');
+  input.focus();
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+});
+document.addEventListener('click', (e) => { if(!csWrap.contains(e.target)) csList.style.display = 'none'; });
+
+const oldParent=input.parentNode;oldParent.insertBefore(wrap,input);wrap.append(csWrap,input);
+const list=input.closest('.search-box')?.querySelector('.options');
+const filter=()=>{if(!list)return;const category=activeCategory;for(const opt of list.querySelectorAll('.option')){const meta=opt.querySelector('small')?.textContent||'';opt.hidden=!!category&&!meta.startsWith(category+' ·')}};
+if(list)new MutationObserver(filter).observe(list,{childList:true,subtree:true});
+input.addEventListener('input',filter);input.addEventListener('focus',filter);
 for(const id of ['map','teammate-input','opponent-input'])optional(document.getElementById(id)?.closest('.field')?.querySelector(':scope > span'));
 // Remove the explicit Add buttons; selecting a teammate/opponent weapon adds it immediately.
 document.querySelectorAll('[data-add]').forEach(button=>button.remove());
