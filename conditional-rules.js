@@ -1,3 +1,19 @@
+const iconStyle=document.createElement('style');
+iconStyle.textContent=`
+.weapon-picker select{background-repeat:no-repeat;background-position:6px center;background-size:16px 16px;padding-left:28px!important}
+.weapon-picker select[data-cat="射击枪"]{background-image:url("pics/射击枪.png")}
+.weapon-picker select[data-cat="爆破枪"]{background-image:url("pics/爆破枪.png")}
+.weapon-picker select[data-cat="蓄力狙击枪"]{background-image:url("pics/蓄力狙击枪.png")}
+.weapon-picker select[data-cat="旋转枪"]{background-image:url("pics/旋转枪.png")}
+.weapon-picker select[data-cat="泼桶"]{background-image:url("pics/泼桶.png")}
+.weapon-picker select[data-cat="滚筒"]{background-image:url("pics/滚筒.png")}
+.weapon-picker select[data-cat="笔刷"]{background-image:url("pics/笔刷.png")}
+.weapon-picker select[data-cat="机动枪"]{background-image:url("pics/机动枪.png")}
+.weapon-picker select[data-cat="防空伞"]{background-image:url("pics/防空伞.png")}
+.weapon-picker select[data-cat="猎鱼弓"]{background-image:url("pics/猎鱼弓.png")}
+.weapon-picker select[data-cat="刮水刀"]{background-image:url("pics/刮水刀.png")}
+`;
+document.head.append(iconStyle);
 (()=>{
 const CSV_URL='条件借口.csv';let rules=[];
 function parseCSV(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];const ds=[';',',','\t'],d=ds.sort((a,b)=>lines.slice(0,8).reduce((n,l)=>n+l.split(b).length-l.split(a).length,0))[0];const parse=line=>{const out=[];let v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++}else q=!q}else if(c===d&&!q){out.push(v.trim());v=''}else v+=c}out.push(v.trim());return out};const rows=lines.map(parse),h=rows.shift().map(x=>x.replace(/^\uFEFF/,'').trim()),ix=Object.fromEntries(h.map((x,i)=>[x,i]));return rows.map((r,i)=>({row:i+2,mode:(r[ix['模式条件']]||'').trim(),map:(r[ix['地图条件']]||'').trim(),my:[1,2,3].map(n=>(r[ix['我方条件'+n]]||'').trim()).filter(Boolean),opponent:[1,2,3].map(n=>(r[ix['敌方条件'+n]]||'').trim()).filter(Boolean),text:(r[ix['借口']]||'').trim()})).filter(x=>x.text)}
@@ -17,7 +33,7 @@ const style=document.createElement('style');style.textContent='.weapon-picker{di
 .weapon-picker select[data-cat="刮水刀"]{background-image:url("pics/刮水刀.png")}';document.head.append(style);
 const weapons=window.WEAPON_DATA?.weapons||[],categories=[...new Set(weapons.map(w=>w.category))];const optional=n=>{if(n&&!n.querySelector('.optional-note')){const x=document.createElement('small');x.className='optional-note';x.textContent='*非必选';n.append(' ',x)}};
 const mode=document.querySelector('#mode');if(mode){mode.required=false;const label=mode.closest('label')?.querySelector('.required');if(label)label.textContent='*非必选';let option=mode.querySelector('option[value="__OPTIONAL_MODE__"]');if(!option){option=document.createElement('option');option.value='__OPTIONAL_MODE__';option.textContent='不指定模式';mode.append(option)}}
-for(const id of ['my-weapon','teammate-input','opponent-input']){const input=document.getElementById(id);if(!input)continue;optional(input.closest('.field')?.querySelector(':scope > span'));const wrap=document.createElement('div');wrap.className='weapon-picker';const select=document.createElement('select');select.setAttribute('aria-label','武器分类');select.innerHTML='<option value="">全部分类</option>'+categories.map(c=>`<option value="${c}">${c}</option>`).join('');const oldParent=input.parentNode;oldParent.insertBefore(wrap,input);wrap.append(select,input);const list=input.closest('.search-box')?.querySelector('.options');const filter=()=>{if(!list)return;const category=select.value;for(const opt of list.querySelectorAll('.option')){const meta=opt.querySelector('small')?.textContent||'';opt.hidden=!!category&&!meta.startsWith(category+' ·')}};if(list)new MutationObserver(filter).observe(list,{childList:true,subtree:true});input.addEventListener('input',filter);input.addEventListener('focus',filter);select.addEventListener('change',()=>{input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(filter)});}
+for(const id of ['my-weapon','teammate-input','opponent-input']){const input=document.getElementById(id);if(!input)continue;optional(input.closest('.field')?.querySelector(':scope > span'));const wrap=document.createElement('div');wrap.className='weapon-picker';const select=document.createElement('select');select.setAttribute('aria-label','武器分类');select.dataset.cat='全部分类';select.innerHTML='<option value="" data-cat="全部分类">全部分类</option>'+categories.map(c=>`<option value="${c}" data-cat="${c}">${c}</option>`).join('');;const oldParent=input.parentNode;oldParent.insertBefore(wrap,input);wrap.append(select,input);const list=input.closest('.search-box')?.querySelector('.options');const filter=()=>{if(!list)return;const category=select.value;for(const opt of list.querySelectorAll('.option')){const meta=opt.querySelector('small')?.textContent||'';opt.hidden=!!category&&!meta.startsWith(category+' ·')}};if(list)new MutationObserver(filter).observe(list,{childList:true,subtree:true});input.addEventListener('input',filter);input.addEventListener('focus',filter);select.addEventListener('change',()=>{select.dataset.cat=select.value||'全部分类';input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(filter)});
 for(const id of ['map','teammate-input','opponent-input'])optional(document.getElementById(id)?.closest('.field')?.querySelector(':scope > span'));
 // Remove the explicit Add buttons; selecting a teammate/opponent weapon adds it immediately.
 document.querySelectorAll('[data-add]').forEach(button=>button.remove());
