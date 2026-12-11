@@ -36,6 +36,7 @@ for(const id of ['my-weapon','teammate-input','opponent-input']){
   optional(input.closest('.field')?.querySelector(':scope > span'));
   const wrap=document.createElement('div');wrap.className='weapon-picker';
   
+  // 自定义分类下拉框
   const catWrap=document.createElement('div');catWrap.className='custom-cat-wrap';
   const btn=document.createElement('button');btn.type='button';btn.className='custom-cat-btn';
   btn.innerHTML='<span>全部分类</span>';
