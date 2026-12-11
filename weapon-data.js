@@ -161,7 +161,8 @@ const raw=`1|满溢泡澡泼桶|泼桶|3|14
 158|遮阳防空伞|防空伞|3|3
 159|LACT-450|猎鱼弓|14|19
 160|LACT-450 装饰|猎鱼弓|9|11
-161|雨刷刮水刀 装饰|刮水刀|4|19`;
+161|新叶射击枪|射击枪|2|6
+162|雨刷刮水刀 装饰|刮水刀|4|19`;
 const categoryOrder=['射击枪','爆破枪','蓄力狙击枪','旋转枪','泼桶','滚筒','笔刷','机动枪','防空伞','猎鱼弓','刮水刀'];
 const weapons=raw.split('\n').map(line=>{const[id,name,category,subId,specialId]=line.split('|');return{id:+id,name,category,subWeapon:subWeapons[+subId],specialWeapon:specialWeapons[+specialId]}}).sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category)||a.id-b.id);
 return{subWeapons,specialWeapons,weapons};})();
