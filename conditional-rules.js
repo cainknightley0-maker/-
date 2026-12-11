@@ -33,7 +33,7 @@ for(const id of ['map','teammate-input','opponent-input'])optional(document.getE
 document.querySelectorAll('[data-add]').forEach(button=>button.remove());
 document.addEventListener('click',e=>{const option=e.target.closest('.option');if(!option)return;const list=option.closest('.options');const side=list?.id==='teammate-options'?'teammate':list?.id==='opponent-options'?'opponent':null;if(!side)return;setTimeout(()=>{if(typeof window.addWeapon==='function')window.addWeapon(side)},0)});
 // Run in capture phase so the inline generator sees the optional-mode sentinel before its validation.
-const form=document.querySelector('#excuse-form');if(mode&&form)form.addEventListener('submit',()=>{if(!mode.value){mode.value='__OPTIONAL_MODE__';setTimeout(()=>{mode.value=''},0)}},true);
+
 const result=document.querySelector('#excuse-parts');if(result)new MutationObserver(()=>{for(const old of result.querySelectorAll('input')){const area=document.createElement('textarea');area.readOnly=true;area.value=old.value;area.rows=1;old.replaceWith(area);area.style.height='auto';area.style.height=Math.max(58,area.scrollHeight)+'px'}}).observe(result,{childList:true});
 });
 })();
