@@ -13,7 +13,7 @@ const hidden=document.createElement('input');hidden.type='hidden';
 const trigger=document.createElement('button');trigger.type='button';trigger.className='cs-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','武器分类');
 const triggerVal=document.createElement('span');triggerVal.className='cs-value';triggerVal.textContent='全部分类';trigger.append(triggerVal);
 const ul=document.createElement('ul');ul.className='cs-list';ul.setAttribute('role','listbox');ul.tabIndex=-1;
-const iconSrc=c=>`pic/${c}.png`;
+cs.style.cssText='position:relative;flex:0 0 25%;width:25%;min-width:0';
 const allLi=document.createElement('li');allLi.setAttribute('role','option');allLi.dataset.value='';allLi.innerHTML='<span class="cs-value">全部分类</span>';ul.append(allLi);
 categories.forEach(c=>{const li=document.createElement('li');li.setAttribute('role','option');li.dataset.value=c;li.innerHTML=`<img src="${iconSrc(c)}" alt="" class="opt-icon" onerror="this.style.display='none'"><span class="cs-value">${c}</span>`;ul.append(li)});
 cs.append(hidden,trigger,ul);
